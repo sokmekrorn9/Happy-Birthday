@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Pha 🎂</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ════════════════════════════
+  SECTION 1 – Birthday Text
+════════════════════════════ -->
+    <section id="section-text">
+      <div class="stars" id="stars"></div>
+      <div id="petals"></div>
+
+      <div class="birthday-wrap" id="main-text">
+        <p class="happy">Wishing you a very</p>
+        <h1 class="birthday">Happy Birthday</h1>
+        <h2 class="name">Pha</h2>
+        <p class="subtitle">Today is all about you ✦ Celebrate every moment</p>
+      </div>
+
+      <div class="scroll-hint" onclick="smoothTo('section-book')">
+        <span>Your memories</span>
+        <div class="chevron"></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════
+  SECTION 2 – Photo Book
+════════════════════════════ -->
+    <section id="section-book">
+      <h2 class="book-title">Our Beautiful Memories</h2>
+      <p class="book-sub">A book made just for you</p>
+
+      <div class="photo-grid" id="photoGrid">
+        <!-- Polaroids injected by JS -->
+      </div>
+
+      <div class="photo-upload-note">
+        <p style="color: #aaa; margin-bottom: 4px">
+          Add your favourite photos of Pha below 💜
+        </p>
+        <p style="color: #666; font-size: 12px">
+          They'll appear right here as beautiful polaroids.
+        </p>
+      </div>
+
+      <div style="margin-top: 48px; text-align: center">
+        <button
+          class="upload-btn"
+          style="color: #ffd6a5; border-color: #ffd6a560"
+          onclick="smoothTo('section-letter')"
+        >
+          Read my letter ↓
+        </button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════
+  SECTION 3 – Letter
+════════════════════════════ -->
+    <section id="section-letter">
+      <div class="envelope-wrap" id="envelopeWrap">
+        <svg
+          class="envelope"
+          viewBox="0 0 120 80"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect class="env-body" x="2" y="2" width="116" height="76" rx="4" />
+          <path class="env-flap" d="M2 2 L60 46 L118 2 Z" />
+          <line
+            x1="2"
+            y1="78"
+            x2="50"
+            y2="44"
+            stroke="#c9b8ff"
+            stroke-width="1.5"
+          />
+          <line
+            x1="118"
+            y1="78"
+            x2="70"
+            y2="44"
+            stroke="#c9b8ff"
+            stroke-width="1.5"
+          />
+        </svg>
+        <div class="env-open-hint">Tap to open</div>
+      </div>
+
+      <button class="open-letter-btn" id="openBtn" onclick="openLetter()">
+        Open My Letter to You
+      </button>
+
+      <div class="letter-paper" id="letterPaper">
+        <p class="letter-date" id="letterDate"></p>
+        <div class="letter-body" id="letterBody"></div>
+        <div class="letter-sign">
+          With all my love,<br />
+          <em>Your special someone</em>
+          <span class="heart-sign">♥</span>
+        </div>
+      </div>
+    </section>
+  </body>
+  <script src="/script.js"></script>
+</html>

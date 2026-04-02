@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday QR for Pha 💜</title>
+    <link rel="stylesheet" href="style1.css" />
+  </head>
+  <body>
+    <canvas id="bg"></canvas>
+    <!-- floating hearts -->
+    <div id="hearts-container"></div>
+
+    <div class="card">
+      <p class="card-label">A special surprise for</p>
+      <h1 class="card-title">Happy Birthday</h1>
+      <h2 class="card-name">Pha ♥</h2>
+
+      <!-- Heart-shaped QR -->
+      <div class="heart-wrap" id="heartWrap" title="Scan me!">
+        <svg
+          id="heart-svg"
+          viewBox="0 0 340 320"
+          xmlns="http://www.w3.org/2000/svg"
+          width="280"
+        >
+          <defs>
+            <clipPath id="heartClip">
+              <path
+                id="heartPath"
+                d="
+            M170,290
+            C170,290 30,200 30,110
+            C30,60 70,30 110,30
+            C135,30 158,44 170,62
+            C182,44 205,30 230,30
+            C270,30 310,60 310,110
+            C310,200 170,290 170,290 Z
+          "
+              />
+            </clipPath>
+            <!-- Gradient tint over QR -->
+            <linearGradient id="tint" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c9b8ff" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#f9c5d1" stop-opacity="0.08" />
+            </linearGradient>
+          </defs>
+
+          <!-- Heart border glow -->
+          <path
+            d="M170,290 C170,290 30,200 30,110 C30,60 70,30 110,30 C135,30 158,44 170,62 C182,44 205,30 230,30 C270,30 310,60 310,110 C310,200 170,290 170,290 Z"
+            fill="none"
+            stroke="url(#heartStroke)"
+            stroke-width="3"
+            opacity="0.7"
+          />
+
+          <!-- QR code clipped to heart -->
+          <g clip-path="url(#heartClip)">
+            <!-- White background inside heart -->
+            <rect x="0" y="0" width="340" height="320" fill="white" />
+            <!-- QR canvas will be drawn here -->
+            <image id="qr-image" x="20" y="10" width="300" height="300" />
+            <!-- Gradient overlay -->
+            <rect x="0" y="0" width="340" height="320" fill="url(#tint)" />
+          </g>
+
+          <!-- Heart outline -->
+          <path
+            d="M170,290 C170,290 30,200 30,110 C30,60 70,30 110,30 C135,30 158,44 170,62 C182,44 205,30 230,30 C270,30 310,60 310,110 C310,200 170,290 170,290 Z"
+            fill="none"
+            stroke="#c9b8ff"
+            stroke-width="2.5"
+            opacity="0.9"
+          />
+
+          <defs>
+            <linearGradient
+              id="heartStroke"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
+              <stop offset="0%" stop-color="#c9b8ff" />
+              <stop offset="100%" stop-color="#f9c5d1" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="scan-tip">
+        <p><strong>📷 Open your camera</strong> and point it here</p>
+        <p>A special birthday surprise will open just for Pha</p>
+      </div>
+
+      <div class="url-box" id="urlBox"></div>
+    </div>
+  </body>
+  <script src="/script1.js"></script>
+</html>

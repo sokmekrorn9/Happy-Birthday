@@ -1,0 +1,168 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(ellipse at center, #1a0a2e 0%, #0a0a0f 70%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Lato", sans-serif;
+  overflow: hidden;
+}
+
+/* ──── Particle field ──── */
+canvas#bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ──── Card ──── */
+.card {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 40px 32px 36px;
+  max-width: 380px;
+  width: calc(100% - 40px);
+}
+
+.card-label {
+  font-family: "Lato", sans-serif;
+  font-weight: 300;
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #c9b8ff90;
+  margin-bottom: 12px;
+  animation: fadeIn 1s 0.2s both;
+}
+
+.card-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(26px, 6vw, 40px);
+  font-weight: 700;
+  background: linear-gradient(135deg, #f9c5d1, #c9b8ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: fadeIn 1s 0.4s both;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.card-name {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: clamp(18px, 4vw, 26px);
+  color: #ffd6a5;
+  animation: fadeIn 1s 0.6s both;
+  margin-bottom: 32px;
+}
+
+/* ──── Heart container ──── */
+.heart-wrap {
+  position: relative;
+  display: inline-block;
+  animation:
+    heartbeat 1.8s ease-in-out infinite,
+    fadeIn 1s 0.8s both;
+  filter: drop-shadow(0 0 32px #c9b8ff50) drop-shadow(0 0 60px #f9c5d130);
+  cursor: pointer;
+}
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.04);
+  }
+  28% {
+    transform: scale(0.98);
+  }
+  42% {
+    transform: scale(1.02);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SVG heart clip */
+svg#heart-svg {
+  display: block;
+}
+
+/* ──── Scan instruction ──── */
+.scan-tip {
+  margin-top: 28px;
+  animation: fadeIn 1s 1.2s both;
+}
+.scan-tip p {
+  font-size: 13px;
+  color: #aaa;
+  letter-spacing: 0.1em;
+  line-height: 1.8;
+}
+.scan-tip strong {
+  color: #f9c5d1;
+}
+
+.pulse-ring {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* floating hearts */
+.fheart {
+  position: fixed;
+  font-size: clamp(14px, 3vw, 22px);
+  opacity: 0;
+  pointer-events: none;
+  animation: floatHeart var(--fh-d, 5s) var(--fh-del, 0s) infinite;
+  z-index: 5;
+}
+@keyframes floatHeart {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80vh) scale(1);
+  }
+}
+
+/* URL display */
+.url-box {
+  margin-top: 20px;
+  font-size: 11px;
+  color: #c9b8ff60;
+  letter-spacing: 0.08em;
+  font-family: monospace;
+  animation: fadeIn 1s 1.4s both;
+  word-break: break-all;
+}
